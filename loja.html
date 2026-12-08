@@ -254,8 +254,10 @@
           <div class="pay">
             <label><input type="radio" name="pagamento" value="Transferência bancária — sinal" checked>
               <div><strong>Transferência bancária</strong><span>Recebe os dados por email depois da confirmação. Sinal para reservar a produção, restante antes do embarque.</span></div></label>
+            <label><input type="radio" name="pagamento" value="Klarna — pagamento a crédito">
+              <div><strong>Pagar a crédito com Klarna</strong><span>Divida o pagamento em prestações. Depois da confirmação enviamos-lhe o link de pagamento Klarna; a aprovação e as condições são definidas pela Klarna.</span></div></label>
             <label><input type="radio" name="pagamento" value="Financiamento">
-              <div><strong>Financiamento</strong><span>Ajudamos a preparar a proposta com o seu banco.</span></div></label>
+              <div><strong>Financiamento bancário</strong><span>Ajudamos a preparar a proposta com o seu banco.</span></div></label>
             <label><input type="radio" name="pagamento" value="Falar com um consultor">
               <div><strong>Prefiro falar com um consultor</strong><span>Ligamos-lhe para fechar os detalhes.</span></div></label>
           </div>
@@ -318,8 +320,8 @@
 <script>
 /* ===== Configuração ===== */
 const STORE = {
-  phone: "+351937773935",        // número que recebe as encomendas (WhatsApp)
-  phoneLabel: "937 773 935",
+  phone: "+351916488599",        // número que recebe as encomendas (WhatsApp)
+  phoneLabel: "916 488 599",
   currency: "EUR",
 };
 
@@ -460,7 +462,7 @@ function renderCart(){
       <div class="totals"><span>Transporte e instalação</span><span>A orçamentar</span></div>
       <div class="totals big"><span>Total estimado</span><span>${fmt(t.sub)}${t.quotes?" + orçamento":""}</span></div>
       <button class="btn block" type="button" id="goCheckout">Finalizar encomenda</button>
-      <p class="note" style="margin:0">Nenhum valor é cobrado agora. Confirmamos disponibilidade e prazo antes de qualquer pagamento.</p>`;
+      <p class="note" style="margin:0">Nenhum valor é cobrado agora. Confirmamos disponibilidade e prazo antes de qualquer pagamento. Pode pagar por transferência ou a crédito com Klarna.</p>`;
   }
   renderSummary();
 }
