@@ -7,6 +7,7 @@ Site estático. Não precisa de build nem de servidor — são ficheiros HTML qu
 | Ficheiro | Página |
 | --- | --- |
 | `index.html` | MedLink Trade (institucional, serviços, processo) |
+| `loja.html` | Loja online das casas (carrinho e encomenda via WhatsApp). O número que recebe as encomendas está em `STORE.phone`, no topo do script |
 | `casas-modulares.html` | MedLink Houses (catálogo navegável de casas) |
 | `empilhadores.html` | MedLink Forklifts (catálogo navegável de empilhadores) |
 | `catalogo-casas.html` | Grelha dos 11 modelos de casa |

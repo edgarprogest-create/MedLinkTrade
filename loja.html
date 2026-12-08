@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loja — Casas modulares | MedLink</title>
+<meta name="description" content="Compre a sua casa modular online. Onze modelos, dos 12 aos 96 m², diretamente da fábrica para o seu terreno.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#0a0a0a;--muted:#6b6b68;--line:#d8d8d5;--soft:#f4f4f2;--ok:#1d7a3e;}
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:var(--ink);font-family:'Work Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  button{font:inherit;cursor:pointer}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 28px}
+  .display{font-family:'Big Shoulders Display',sans-serif;text-transform:uppercase;letter-spacing:-0.01em}
+  .btn{appearance:none;border:1.5px solid var(--ink);background:var(--ink);color:#fff;padding:13px 22px;font-weight:600;font-size:15px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:opacity .15s}
+  .btn:hover{opacity:.78}
+  .btn.ghost{background:#fff;color:var(--ink)}
+  .btn.block{width:100%}
+  .btn:disabled{opacity:.35;cursor:not-allowed}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .eyebrow:before{content:"";width:20px;height:1px;background:var(--ink)}
+
+  /* Header */
+  header.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+  .brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+  .brand img{height:22px;width:auto;display:block}
+  .brand span{font-size:12px;color:var(--muted)}
+  nav.links{display:flex;align-items:center;gap:22px;font-size:14px;font-weight:500}
+  nav.links a{text-decoration:none}
+  nav.links a:hover{opacity:.6}
+  .cartBtn{position:relative;background:var(--ink);color:#fff;border:0;padding:10px 16px;font-weight:600;display:flex;align-items:center;gap:8px}
+  .cartBtn .count{background:#fff;color:var(--ink);min-width:20px;height:20px;border-radius:10px;font-size:12px;display:inline-flex;align-items:center;justify-content:center;padding:0 6px;font-weight:700}
+
+  /* Hero */
+  .hero{padding:56px 0 36px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end}
+  .hero h1{font-size:clamp(44px,7vw,84px);line-height:.96;margin:20px 0 0;font-weight:700}
+  .hero p{font-size:17px;line-height:1.65;color:#4a4a48;margin:0}
+  .perks{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin-bottom:40px}
+  .perks div{padding:20px 16px;border-right:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.45}
+  .perks div:last-child{border-right:0}
+  .perks strong{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+
+  /* Toolbar */
+  .toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:24px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{border:1.5px solid var(--line);background:#fff;padding:8px 14px;font-size:14px;font-weight:500}
+  .chip[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#fff}
+  .toolbar select,.toolbar input{border:1.5px solid var(--line);padding:9px 12px;font:inherit;font-size:14px;background:#fff}
+  .toolbar .right{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .resultCount{font-size:13px;color:var(--muted)}
+
+  /* Grid */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:28px 24px;margin-bottom:80px}
+  .card{display:flex;flex-direction:column;border:1px solid var(--line);background:#fff;transition:border-color .15s}
+  .card:hover{border-color:var(--ink)}
+  .card .img{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--soft);cursor:pointer}
+  .card .img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+  .card:hover .img img{transform:scale(1.04)}
+  .badge{position:absolute;top:12px;left:12px;background:#fff;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 9px}
+  .card .body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .card h3{margin:0;font-size:34px;font-weight:700;line-height:1}
+  .specs{display:flex;gap:14px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+  .price{font-size:22px;font-weight:700;margin-top:auto}
+  .price small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+  .price.quote{font-size:17px}
+  .card .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .card .actions .btn{padding:11px 10px;font-size:14px}
+
+  /* Overlay / drawers */
+  .overlay{position:fixed;inset:0;background:rgba(10,10,10,.45);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+  .overlay.open{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:#fff;z-index:50;transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column}
+  .drawer.open{transform:none}
+  .drawer header{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line)}
+  .drawer header h2{margin:0;font-size:30px}
+  .x{background:none;border:0;font-size:28px;line-height:1;padding:4px 8px}
+  .drawer .content{flex:1;overflow:auto;padding:8px 24px}
+  .drawer footer{border-top:1px solid var(--line);padding:20px 24px;display:flex;flex-direction:column;gap:12px}
+  .line{display:grid;grid-template-columns:84px 1fr auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
+  .line img{width:84px;height:64px;object-fit:cover}
+  .line .name{font-weight:700}
+  .line .meta{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .qty{display:inline-flex;align-items:center;border:1px solid var(--line);margin-top:8px}
+  .qty button{background:none;border:0;width:30px;height:30px;font-size:16px}
+  .qty span{min-width:26px;text-align:center;font-size:14px}
+  .remove{background:none;border:0;color:var(--muted);font-size:12.5px;text-decoration:underline;padding:0;margin-left:10px}
+  .totals{display:flex;justify-content:space-between;font-size:15px}
+  .totals.big{font-size:20px;font-weight:700}
+  .note{font-size:12.5px;color:var(--muted);line-height:1.5}
+  .empty{text-align:center;padding:60px 10px;color:var(--muted)}
+
+  /* Modal */
+  .modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:20px}
+  .modal.open{display:flex}
+  .modal .box{background:#fff;width:min(1040px,100%);max-height:calc(100vh - 40px);overflow:auto;position:relative;display:grid;grid-template-columns:1.2fr 1fr}
+  .modal .box .x{position:absolute;top:10px;right:10px;background:#fff;z-index:2}
+  .gallery{background:var(--soft)}
+  .gallery .main{aspect-ratio:4/3;width:100%;object-fit:cover;display:block;background:#fff}
+  .gallery .main.plan{object-fit:contain}
+  .thumbs{display:flex;gap:8px;padding:10px}
+  .thumbs img{width:76px;height:58px;object-fit:cover;cursor:pointer;border:2px solid transparent;background:#fff}
+  .thumbs img.on{border-color:var(--ink)}
+  .detail{padding:32px 30px;display:flex;flex-direction:column;gap:16px}
+  .detail h2{font-size:56px;margin:0;line-height:.95}
+  .specTable{width:100%;border-collapse:collapse;font-size:14px}
+  .specTable td{padding:10px 0;border-bottom:1px solid var(--line)}
+  .specTable td:last-child{text-align:right;font-weight:600}
+  .included{font-size:13px;color:#4a4a48;line-height:1.6;margin:0;padding-left:18px}
+
+  /* Checkout */
+  .checkout{display:none;padding:40px 0 80px}
+  .checkout.open{display:block}
+  .coGrid{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:start}
+  .coGrid h2{font-size:44px;margin:0 0 6px}
+  fieldset{border:0;padding:0;margin:0 0 28px}
+  legend{font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px;padding:0}
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .fields .full{grid-column:1/-1}
+  label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500}
+  label.f input,label.f textarea,label.f select{border:1.5px solid var(--line);padding:11px 12px;font:inherit;font-size:15px;background:#fff}
+  label.f input:focus,label.f textarea:focus,label.f select:focus{outline:none;border-color:var(--ink)}
+  .pay{display:flex;flex-direction:column;gap:10px}
+  .pay label{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);padding:14px;cursor:pointer}
+  .pay label:has(input:checked){border-color:var(--ink)}
+  .pay label strong{display:block}
+  .pay label span{font-size:13px;color:var(--muted)}
+  .summary{border:1px solid var(--ink);padding:24px;position:sticky;top:96px;display:flex;flex-direction:column;gap:12px}
+  .summary h3{margin:0 0 4px;font-size:28px}
+  .sline{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+  .check{display:flex;gap:10px;font-size:13px;line-height:1.5;align-items:flex-start}
+  .done{display:none;text-align:center;padding:80px 0 120px;max-width:620px;margin:0 auto}
+  .done.open{display:block}
+  .done h2{font-size:56px;margin:0 0 16px}
+  .orderNo{display:inline-block;border:1.5px solid var(--ink);padding:10px 18px;font-weight:700;margin:12px 0 24px}
+
+  footer.site{background:var(--ink);color:#c9c9c6;padding:40px 0;font-size:14px}
+  footer.site .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  footer.site a{color:#fff}
+
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:12px 20px;font-size:14px;z-index:60;transition:transform .25s}
+  .toast.show{transform:translate(-50%,0)}
+
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr;gap:18px;padding-top:36px}
+    .perks{grid-template-columns:repeat(2,1fr)}
+    .perks div:nth-child(2){border-right:0}
+    .perks div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+    .modal .box{grid-template-columns:1fr}
+    .coGrid{grid-template-columns:1fr}
+    .summary{position:static}
+    nav.links .hideSm{display:none}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 16px}
+    .brand span{display:none}
+    .fields{grid-template-columns:1fr}
+    .detail h2{font-size:44px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="loja.html">
+      <img src="terracore-wordmark-black.png" alt="TerraCore Engineering">
+      <span>Loja · <strong style="color:var(--ink)">MedLink Trade</strong></span>
+    </a>
+    <nav class="links">
+      <a class="hideSm" href="index.html">MedLink Trade</a>
+      <a class="hideSm" href="casas-modulares.html">Sobre as casas</a>
+      <a class="hideSm" href="#loja" data-go-shop>Modelos</a>
+      <button class="cartBtn" type="button" id="openCart" aria-label="Abrir carrinho">
+        Carrinho <span class="count" id="cartCount">0</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="shopView">
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Loja online — Casas modulares</span>
+        <h1 class="display">A sua casa, diretamente da fábrica</h1>
+      </div>
+      <p>Escolha o modelo, adicione ao carrinho e finalize a encomenda em poucos minutos. Confirmamos disponibilidade, prazo de entrega e transporte até ao seu terreno.</p>
+    </section>
+
+    <section class="perks">
+      <div><strong>11 modelos</strong>De 12,3 a 96 m²</div>
+      <div><strong>Pronta a instalar</strong>Entregue montada de fábrica</div>
+      <div><strong>Inspeção na origem</strong>Controlo de qualidade antes do embarque</div>
+      <div><strong>Logística incluída</strong>Desalfandegamento pela MedLink Trade</div>
+    </section>
+
+    <section id="loja">
+      <div class="toolbar">
+        <div class="chips" id="chips" role="group" aria-label="Filtrar por família"></div>
+        <div class="right">
+          <input type="search" id="search" placeholder="Procurar modelo…" aria-label="Procurar modelo">
+          <select id="sort" aria-label="Ordenar">
+            <option value="area-asc">Área: menor primeiro</option>
+            <option value="area-desc">Área: maior primeiro</option>
+            <option value="price-asc">Preço: menor primeiro</option>
+            <option value="price-desc">Preço: maior primeiro</option>
+          </select>
+          <span class="resultCount" id="resultCount"></span>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
+  </div>
+</main>
+
+<!-- Checkout -->
+<section class="checkout" id="checkoutView">
+  <div class="wrap">
+    <button class="btn ghost" type="button" data-go-shop style="margin-bottom:28px">← Continuar a comprar</button>
+    <div class="coGrid">
+      <form id="coForm" novalidate>
+        <h2 class="display">Finalizar encomenda</h2>
+        <p class="note" style="margin:0 0 28px">Depois de enviar, a equipa contacta-o para confirmar disponibilidade, prazo e custo do transporte. Nenhum pagamento é cobrado nesta página.</p>
+
+        <fieldset>
+          <legend>Os seus dados</legend>
+          <div class="fields">
+            <label class="f">Nome completo *<input name="nome" required autocomplete="name"></label>
+            <label class="f">NIF<input name="nif" inputmode="numeric" maxlength="12"></label>
+            <label class="f">Email *<input name="email" type="email" required autocomplete="email"></label>
+            <label class="f">Telefone *<input name="telefone" type="tel" required autocomplete="tel"></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Local de entrega</legend>
+          <div class="fields">
+            <label class="f full">Morada do terreno *<input name="morada" required autocomplete="street-address"></label>
+            <label class="f">Código postal *<input name="cp" required autocomplete="postal-code" placeholder="0000-000"></label>
+            <label class="f">Localidade *<input name="localidade" required autocomplete="address-level2"></label>
+            <label class="f">País<select name="pais"><option>Portugal</option><option>Espanha</option><option>Outro</option></select></label>
+            <label class="f">Acesso para camião<select name="acesso"><option>Não sei</option><option>Sim, acesso fácil</option><option>Acesso difícil / estreito</option></select></label>
+            <label class="f full">Notas (prazos, extras, configuração)<textarea name="notas" rows="3"></textarea></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Pagamento</legend>
+          <div class="pay">
+            <label><input type="radio" name="pagamento" value="Transferência bancária — sinal" checked>
+              <div><strong>Transferência bancária</strong><span>Recebe os dados por email depois da confirmação. Sinal para reservar a produção, restante antes do embarque.</span></div></label>
+            <label><input type="radio" name="pagamento" value="Financiamento">
+              <div><strong>Financiamento</strong><span>Ajudamos a preparar a proposta com o seu banco.</span></div></label>
+            <label><input type="radio" name="pagamento" value="Falar com um consultor">
+              <div><strong>Prefiro falar com um consultor</strong><span>Ligamos-lhe para fechar os detalhes.</span></div></label>
+          </div>
+        </fieldset>
+
+        <label class="check"><input type="checkbox" name="consent" required> Aceito ser contactado sobre esta encomenda e o tratamento dos meus dados para esse fim. *</label>
+        <p id="coError" style="color:#b00020;font-size:14px;min-height:20px"></p>
+        <button class="btn block" type="submit" id="coSubmit">Enviar encomenda</button>
+      </form>
+
+      <aside class="summary" id="summary"></aside>
+    </div>
+  </div>
+</section>
+
+<!-- Confirmation -->
+<section class="done" id="doneView">
+  <div class="wrap">
+    <span class="eyebrow">Encomenda recebida</span>
+    <h2 class="display">Obrigado!</h2>
+    <p>O seu pedido foi registado com o número</p>
+    <div class="orderNo" id="orderNo"></div>
+    <p class="note" style="font-size:15px">Se o WhatsApp não abriu automaticamente, use o botão abaixo para nos enviar o resumo. Entraremos em contacto em breve.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px">
+      <a class="btn" id="waAgain" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+      <button class="btn ghost" type="button" data-go-shop>Voltar à loja</button>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div>MedLink Trade · Casas modulares TerraCore<br><span style="font-size:12.5px">Preços com base no catálogo atual. Transporte e instalação orçamentados consoante o local de entrega.</span></div>
+    <div>Pedidos ou assistência: <a id="footerTel"></a></div>
+  </div>
+</footer>
+
+<!-- Product modal -->
+<div class="overlay" id="overlay"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="box">
+    <button class="x" type="button" data-close aria-label="Fechar">×</button>
+    <div class="gallery">
+      <img class="main" id="mImg" alt="">
+      <div class="thumbs" id="mThumbs"></div>
+    </div>
+    <div class="detail" id="mDetail"></div>
+  </div>
+</div>
+
+<!-- Cart drawer -->
+<aside class="drawer" id="drawer" aria-label="Carrinho">
+  <header><h2 class="display">Carrinho</h2><button class="x" type="button" data-close aria-label="Fechar">×</button></header>
+  <div class="content" id="cartLines"></div>
+  <footer id="cartFooter"></footer>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== Configuração ===== */
+const STORE = {
+  phone: "+351937773935",        // número que recebe as encomendas (WhatsApp)
+  phoneLabel: "937 773 935",
+  currency: "EUR",
+};
+
+/* ===== Catálogo ===== */
+const PRODUCTS = [
+  { id:"s3",     code:"S3",           family:"Modular",   area:12.3, dims:["5,6 × 2,2 × 2,4 m"],                    guests:"2",     price:18950, imgs:["h3-2.jpg","h3-3.jpg"] },
+  { id:"m3",     code:"M3",           family:"LEGO",      area:18.4, dims:["5,12 × 3,6 × 3,2 m"],                   guests:"2",     price:20950, imgs:["h2-4.jpg","h2-5.jpg"] },
+  { id:"y6",     code:"Y6",           family:"Modular",   area:24.7, dims:["7,5 × 3,3 × 3,2 m"],                    guests:"2",     price:30950, imgs:["h3-5.jpg"] },
+  { id:"m5",     code:"M5",           family:"LEGO",      area:27,   dims:["7,56 × 3,6 × 3,2 m"],                   guests:"2",     price:30950, imgs:["h2-2.jpg","h2-3.jpg"] },
+  { id:"c20ft1", code:"20FT1",        family:"Contentor", area:32,   dims:["5,9 × 0,7 × 2,48 m"],                   guests:"2",     price:14950, imgs:["h1-2.jpg"] },
+  { id:"m7",     code:"M7",           family:"LEGO",      area:36,   dims:["10 × 3,6 × 3,2 m"],                     guests:"2 a 4", price:40950, imgs:["h2-0.jpg","h2-1.jpg"] },
+  { id:"c20ft",  code:"20FT",         family:"Contentor", area:38,   dims:["5,9 × 6,3 × 2,48 m"],                   guests:"2 a 4", price:16950, imgs:["h1-3.jpg"] },
+  { id:"p7",     code:"P7",           family:"Modular",   area:38,   dims:["11,5 × 3,3 × 3,2 m"],                   guests:"2 a 4", price:null,  imgs:["h3-0.jpg","h3-1.jpg"] },
+  { id:"v6",     code:"V6",           family:"Modular",   area:38.4, dims:["5,55 × 4,05 × 2,55 m","5,55 × 2,92 × 2,55 m"], guests:"2", price:null, imgs:["h3-4.jpg"], areaNote:"22,4 m² térreo + 16 m² piso superior" },
+  { id:"c40ft",  code:"40FT",         family:"Contentor", area:73,   dims:["11,8 × 6,16 × 2,48 m"],                 guests:"6 a 8", price:20950, imgs:["h1-0.jpg"] },
+  { id:"c20ft2", code:"20FT 2 pisos", family:"Contentor", area:96,   dims:["7,4 × 6,4 × 4,96 m"],                   guests:"6 a 8", price:null,  imgs:["h1-1.jpg"] },
+];
+const FAMILY_TEXT = {
+  "Modular":   "Módulo com estrutura de aço, acabamento minimal em tons claros, cozinha equipada e casa de banho.",
+  "LEGO":      "Sistema LEGO de módulos encaixáveis: cresce com novas divisões quando precisar.",
+  "Contentor": "Contentor habitacional reforçado, isolado e pronto a habitar, fácil de transportar.",
+};
+const PLAN_IMGS = new Set(["h3-3.jpg","h2-5.jpg","h2-3.jpg","h2-1.jpg","h3-1.jpg"]);
+
+/* ===== Utilitários ===== */
+const $ = s => document.querySelector(s);
+const fmt = n => n.toLocaleString("pt-PT",{style:"currency",currency:STORE.currency,maximumFractionDigits:0});
+const fmtArea = a => a.toString().replace(".",",") + " m²";
+const byId = id => PRODUCTS.find(p => p.id === id);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+
+/* ===== Estado ===== */
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem("medlink-cart")||"[]").filter(l => byId(l.id)); } catch(e){ cart = []; }
+const state = { family:"Todos", query:"", sort:"area-asc" };
+const saveCart = () => { localStorage.setItem("medlink-cart", JSON.stringify(cart)); renderCart(); };
+
+/* ===== Loja ===== */
+function renderChips(){
+  const fams = ["Todos", ...new Set(PRODUCTS.map(p=>p.family))];
+  $("#chips").innerHTML = fams.map(f=>`<button type="button" class="chip" aria-pressed="${f===state.family}" data-fam="${f}">${f}</button>`).join("");
+}
+function renderGrid(){
+  const q = state.query.trim().toUpperCase();
+  let list = PRODUCTS.filter(p => (state.family==="Todos"||p.family===state.family) && (!q || p.code.toUpperCase().includes(q)));
+  const pv = p => p.price ?? Infinity;
+  const sorts = {
+    "area-asc": (a,b)=>a.area-b.area, "area-desc": (a,b)=>b.area-a.area,
+    "price-asc": (a,b)=>pv(a)-pv(b), "price-desc": (a,b)=>(b.price??-1)-(a.price??-1),
+  };
+  list = list.slice().sort(sorts[state.sort]);
+  $("#resultCount").textContent = list.length + (list.length===1?" modelo":" modelos");
+  $("#grid").innerHTML = list.length ? list.map(p=>`
+    <article class="card">
+      <div class="img" data-view="${p.id}">
+        <img src="${p.imgs[0]}" alt="Casa ${esc(p.code)}" loading="lazy">
+        <span class="badge">${p.family}</span>
+      </div>
+      <div class="body">
+        <h3 class="display">${esc(p.code)}</h3>
+        <div class="specs"><span>${fmtArea(p.area)}</span><span>${p.guests} hóspedes</span></div>
+        <div class="price ${p.price?"":"quote"}">${p.price?fmt(p.price):"Preço sob consulta"}<small>${p.price?"Preço base · transporte à parte":"Peça orçamento personalizado"}</small></div>
+        <div class="actions">
+          <button class="btn ghost" type="button" data-view="${p.id}">Ver detalhes</button>
+          <button class="btn" type="button" data-add="${p.id}">${p.price?"Adicionar":"Pedir orçamento"}</button>
+        </div>
+      </div>
+    </article>`).join("") : `<p class="empty" style="grid-column:1/-1">Nenhum modelo encontrado para “${esc(state.query)}”.</p>`;
+}
+
+/* ===== Detalhe ===== */
+function openProduct(id){
+  const p = byId(id); if(!p) return;
+  const setImg = src => { const m=$("#mImg"); m.src=src; m.alt="Casa "+p.code; m.classList.toggle("plan",PLAN_IMGS.has(src));
+    document.querySelectorAll("#mThumbs img").forEach(t=>t.classList.toggle("on",t.dataset.src===src)); };
+  $("#mThumbs").innerHTML = p.imgs.length>1 ? p.imgs.map(s=>`<img src="${s}" data-src="${s}" alt="${PLAN_IMGS.has(s)?"Planta":"Exterior"}">`).join("") : "";
+  $("#mThumbs").onclick = e => { if(e.target.dataset.src) setImg(e.target.dataset.src); };
+  setImg(p.imgs[0]);
+  $("#mDetail").innerHTML = `
+    <span class="eyebrow">${p.family}</span>
+    <h2 class="display" id="mTitle">${esc(p.code)}</h2>
+    <p style="margin:0;color:#4a4a48;line-height:1.6">${FAMILY_TEXT[p.family]}</p>
+    <table class="specTable">
+      <tr><td>Área</td><td>${fmtArea(p.area)}${p.areaNote?`<br><span style="font-weight:400;font-size:12.5px;color:var(--muted)">${p.areaNote}</span>`:""}</td></tr>
+      <tr><td>Dimensões</td><td>${p.dims.join("<br>")}</td></tr>
+      <tr><td>Hóspedes</td><td>${p.guests}</td></tr>
+      <tr><td>Entrega</td><td>Montada de fábrica</td></tr>
+    </table>
+    <p class="note" style="margin:0">Configurável: casa de banho, cozinha, quartos, mobiliário, roupeiros, esquentador, ar condicionado, aquecimento, varanda, portas e janelas de vidro, sistema solar. Indique o que pretende nas notas da encomenda.</p>
+    <div class="price ${p.price?"":"quote"}" style="margin-top:4px">${p.price?fmt(p.price):"Preço sob consulta"}<small>${p.price?"Preço base · transporte e instalação à parte":"Adicione ao pedido e enviamos orçamento"}</small></div>
+    <div style="display:flex;gap:10px;align-items:center">
+      <div class="qty"><button type="button" id="mMinus" aria-label="Menos">−</button><span id="mQty">1</span><button type="button" id="mPlus" aria-label="Mais">+</button></div>
+      <button class="btn" type="button" style="flex:1" id="mAdd">${p.price?"Adicionar ao carrinho":"Adicionar ao pedido de orçamento"}</button>
+    </div>`;
+  let q = 1;
+  $("#mMinus").onclick = ()=>{ q=Math.max(1,q-1); $("#mQty").textContent=q; };
+  $("#mPlus").onclick  = ()=>{ q=Math.min(20,q+1); $("#mQty").textContent=q; };
+  $("#mAdd").onclick   = ()=>{ addToCart(p.id,q); closeAll(); openCart(); };
+  $("#modal").classList.add("open"); $("#overlay").classList.add("open");
+}
+
+/* ===== Carrinho ===== */
+function addToCart(id,qty=1){
+  const l = cart.find(x=>x.id===id);
+  if(l) l.qty = Math.min(20,l.qty+qty); else cart.push({id,qty});
+  saveCart(); toast(`${byId(id).code} adicionado ao carrinho`);
+}
+function setQty(id,qty){
+  if(qty<=0) cart = cart.filter(l=>l.id!==id); else { const l=cart.find(x=>x.id===id); if(l) l.qty=Math.min(20,qty); }
+  saveCart();
+}
+function totals(){
+  let sub=0, quotes=0, units=0;
+  cart.forEach(l=>{ const p=byId(l.id); units+=l.qty; if(p.price) sub+=p.price*l.qty; else quotes+=l.qty; });
+  return {sub,quotes,units};
+}
+function renderCart(){
+  const t = totals();
+  $("#cartCount").textContent = t.units;
+  if(!cart.length){
+    $("#cartLines").innerHTML = `<div class="empty">O seu carrinho está vazio.<br><br><button class="btn ghost" type="button" data-go-shop>Ver modelos</button></div>`;
+    $("#cartFooter").innerHTML = "";
+  } else {
+    $("#cartLines").innerHTML = cart.map(l=>{ const p=byId(l.id); return `
+      <div class="line">
+        <img src="${p.imgs[0]}" alt="">
+        <div>
+          <div class="name">${esc(p.code)}</div>
+          <div class="meta">${p.family} · ${fmtArea(p.area)}</div>
+          <div class="qty"><button type="button" data-qty="${p.id}" data-d="-1" aria-label="Menos">−</button><span>${l.qty}</span><button type="button" data-qty="${p.id}" data-d="1" aria-label="Mais">+</button></div>
+          <button class="remove" type="button" data-rm="${p.id}">Remover</button>
+        </div>
+        <div style="font-weight:700;text-align:right">${p.price?fmt(p.price*l.qty):"<span style='font-size:13px;color:var(--muted);font-weight:500'>Sob consulta</span>"}</div>
+      </div>`;}).join("");
+    $("#cartFooter").innerHTML = `
+      <div class="totals"><span>Subtotal</span><strong>${fmt(t.sub)}</strong></div>
+      ${t.quotes?`<div class="totals"><span>Modelos sob consulta</span><span>${t.quotes}</span></div>`:""}
+      <div class="totals"><span>Transporte e instalação</span><span>A orçamentar</span></div>
+      <div class="totals big"><span>Total estimado</span><span>${fmt(t.sub)}${t.quotes?" + orçamento":""}</span></div>
+      <button class="btn block" type="button" id="goCheckout">Finalizar encomenda</button>
+      <p class="note" style="margin:0">Nenhum valor é cobrado agora. Confirmamos disponibilidade e prazo antes de qualquer pagamento.</p>`;
+  }
+  renderSummary();
+}
+function renderSummary(){
+  const t = totals();
+  $("#summary").innerHTML = `<h3 class="display">Resumo</h3>` +
+    (cart.length ? cart.map(l=>{const p=byId(l.id);return `<div class="sline"><span>${l.qty} × ${esc(p.code)}</span><span>${p.price?fmt(p.price*l.qty):"Sob consulta"}</span></div>`;}).join("") : `<p class="note">Carrinho vazio.</p>`) +
+    `<hr style="border:0;border-top:1px solid var(--line);width:100%;margin:4px 0">
+     <div class="sline"><span>Subtotal</span><strong>${fmt(t.sub)}</strong></div>
+     <div class="sline"><span>Transporte e instalação</span><span>A orçamentar</span></div>
+     <div class="sline" style="font-size:18px;font-weight:700"><span>Total estimado</span><span>${fmt(t.sub)}${t.quotes?" + orç.":""}</span></div>`;
+}
+
+/* ===== Vistas ===== */
+function show(view){
+  $("#shopView").style.display = view==="shop"?"":"none";
+  $("#checkoutView").classList.toggle("open",view==="checkout");
+  $("#doneView").classList.toggle("open",view==="done");
+  window.scrollTo({top:0,behavior:"instant"});
+}
+function openCart(){ $("#drawer").classList.add("open"); $("#overlay").classList.add("open"); }
+function closeAll(){ $("#drawer").classList.remove("open"); $("#modal").classList.remove("open"); $("#overlay").classList.remove("open"); }
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove("show"),2200); }
+
+/* ===== Checkout ===== */
+$("#coForm").addEventListener("submit", e=>{
+  e.preventDefault();
+  const f = e.target, err = $("#coError");
+  if(!cart.length){ err.textContent="O carrinho está vazio."; return; }
+  const bad = [...f.querySelectorAll("[required]")].find(i => i.type==="checkbox" ? !i.checked : !i.value.trim() || !i.checkValidity());
+  if(bad){ err.textContent = bad.type==="checkbox" ? "Aceite ser contactado para continuar." : "Preencha corretamente: " + bad.closest("label").childNodes[0].textContent.replace("*","").trim() + "."; bad.focus(); return; }
+  err.textContent = "";
+  const d = Object.fromEntries(new FormData(f));
+  const t = totals();
+  const orderNo = "ML-" + new Date().toISOString().slice(2,10).replace(/-/g,"") + "-" + Math.random().toString(36).slice(2,6).toUpperCase();
+  const lines = cart.map(l=>{const p=byId(l.id);return `• ${l.qty} × ${p.code} (${p.family}, ${fmtArea(p.area)}) — ${p.price?fmt(p.price*l.qty):"sob consulta"}`;}).join("\n");
+  const msg =
+`*Nova encomenda ${orderNo}*
+
+${lines}
+
+Subtotal: ${fmt(t.sub)}${t.quotes?" + orçamento":""}
+Pagamento: ${d.pagamento}
+
+*Cliente*
+${d.nome}${d.nif?` · NIF ${d.nif}`:""}
+${d.email} · ${d.telefone}
+
+*Entrega*
+${d.morada}, ${d.cp} ${d.localidade}, ${d.pais}
+Acesso camião: ${d.acesso}
+${d.notas?`\nNotas: ${d.notas}`:""}`;
+  const wa = `https://wa.me/${STORE.phone.replace(/\D/g,"")}?text=${encodeURIComponent(msg)}`;
+  try { const orders = JSON.parse(localStorage.getItem("medlink-orders")||"[]"); orders.push({orderNo,date:new Date().toISOString(),cart,d}); localStorage.setItem("medlink-orders",JSON.stringify(orders)); } catch(_){}
+  $("#orderNo").textContent = orderNo;
+  $("#waAgain").href = wa;
+  window.open(wa,"_blank","noopener");
+  cart = []; saveCart(); f.reset();
+  show("done");
+});
+
+/* ===== Eventos ===== */
+document.addEventListener("click", e=>{
+  const el = e.target.closest("[data-add],[data-view],[data-qty],[data-rm],[data-fam],[data-close],[data-go-shop],#openCart,#goCheckout");
+  if(!el) return;
+  if(el.dataset.add){ addToCart(el.dataset.add); }
+  else if(el.dataset.view){ openProduct(el.dataset.view); }
+  else if(el.dataset.qty){ const l=cart.find(x=>x.id===el.dataset.qty); setQty(el.dataset.qty,(l?l.qty:0)+Number(el.dataset.d)); }
+  else if(el.dataset.rm){ setQty(el.dataset.rm,0); }
+  else if(el.dataset.fam){ state.family=el.dataset.fam; renderChips(); renderGrid(); }
+  else if(el.hasAttribute("data-close")){ closeAll(); }
+  else if(el.hasAttribute("data-go-shop")){ e.preventDefault(); closeAll(); show("shop"); setTimeout(()=>$("#loja").scrollIntoView({behavior:"smooth"}),30); }
+  else if(el.id==="openCart"){ openCart(); }
+  else if(el.id==="goCheckout"){ closeAll(); show("checkout"); }
+});
+$("#overlay").addEventListener("click", closeAll);
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeAll(); });
+$("#search").addEventListener("input", e=>{ state.query=e.target.value; renderGrid(); });
+$("#sort").addEventListener("change", e=>{ state.sort=e.target.value; renderGrid(); });
+$("#footerTel").textContent = STORE.phoneLabel; $("#footerTel").href = "tel:"+STORE.phone;
+
+renderChips(); renderGrid(); renderCart();
+if(location.hash){ const p = byId(location.hash.slice(1)); if(p) openProduct(p.id); }
+</script>
+</body>
+</html>
