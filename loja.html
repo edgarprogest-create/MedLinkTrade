@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Loja — Casas modulares | MedLink</title>
+<title>Loja — Casas modulares | TerraCore</title>
 <meta name="description" content="Compre a sua casa modular online. Onze modelos, dos 12 aos 96 m², diretamente da fábrica para o seu terreno.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -169,10 +169,9 @@
   <div class="wrap">
     <a class="brand" href="loja.html">
       <img src="terracore-wordmark-black.png" alt="TerraCore Engineering">
-      <span>Loja · <strong style="color:var(--ink)">MedLink Trade</strong></span>
+      <span>Loja online</span>
     </a>
     <nav class="links">
-      <a class="hideSm" href="index.html">MedLink Trade</a>
       <a class="hideSm" href="casas-modulares.html">Sobre as casas</a>
       <a class="hideSm" href="#loja" data-go-shop>Modelos</a>
       <button class="cartBtn" type="button" id="openCart" aria-label="Abrir carrinho">
@@ -196,7 +195,7 @@
       <div><strong>11 modelos</strong>De 12,3 a 96 m²</div>
       <div><strong>Pronta a instalar</strong>Entregue montada de fábrica</div>
       <div><strong>Inspeção na origem</strong>Controlo de qualidade antes do embarque</div>
-      <div><strong>Logística incluída</strong>Desalfandegamento pela MedLink Trade</div>
+      <div><strong>Logística incluída</strong>Transporte e desalfandegamento tratados por nós</div>
     </section>
 
     <section id="loja">
@@ -290,7 +289,7 @@
 
 <footer class="site">
   <div class="wrap">
-    <div>MedLink Trade · Casas modulares TerraCore<br><span style="font-size:12.5px">Preços com base no catálogo atual. Transporte e instalação orçamentados consoante o local de entrega.</span></div>
+    <div>TerraCore Engineering · Casas modulares<br><span style="font-size:12.5px">Preços com base no catálogo atual. Transporte e instalação orçamentados consoante o local de entrega.</span></div>
     <div>Pedidos ou assistência: <a id="footerTel"></a></div>
   </div>
 </footer>
@@ -355,9 +354,9 @@ const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 
 /* ===== Estado ===== */
 let cart = [];
-try { cart = JSON.parse(localStorage.getItem("medlink-cart")||"[]").filter(l => byId(l.id)); } catch(e){ cart = []; }
+try { cart = JSON.parse(localStorage.getItem("terracore-cart")||"[]").filter(l => byId(l.id)); } catch(e){ cart = []; }
 const state = { family:"Todos", query:"", sort:"area-asc" };
-const saveCart = () => { localStorage.setItem("medlink-cart", JSON.stringify(cart)); renderCart(); };
+const saveCart = () => { localStorage.setItem("terracore-cart", JSON.stringify(cart)); renderCart(); };
 
 /* ===== Loja ===== */
 function renderChips(){
@@ -497,7 +496,7 @@ $("#coForm").addEventListener("submit", e=>{
   err.textContent = "";
   const d = Object.fromEntries(new FormData(f));
   const t = totals();
-  const orderNo = "ML-" + new Date().toISOString().slice(2,10).replace(/-/g,"") + "-" + Math.random().toString(36).slice(2,6).toUpperCase();
+  const orderNo = "TC-" + new Date().toISOString().slice(2,10).replace(/-/g,"") + "-" + Math.random().toString(36).slice(2,6).toUpperCase();
   const lines = cart.map(l=>{const p=byId(l.id);return `• ${l.qty} × ${p.code} (${p.family}, ${fmtArea(p.area)}) — ${p.price?fmt(p.price*l.qty):"sob consulta"}`;}).join("\n");
   const msg =
 `*Nova encomenda ${orderNo}*
@@ -516,7 +515,7 @@ ${d.morada}, ${d.cp} ${d.localidade}, ${d.pais}
 Acesso camião: ${d.acesso}
 ${d.notas?`\nNotas: ${d.notas}`:""}`;
   const wa = `https://wa.me/${STORE.phone.replace(/\D/g,"")}?text=${encodeURIComponent(msg)}`;
-  try { const orders = JSON.parse(localStorage.getItem("medlink-orders")||"[]"); orders.push({orderNo,date:new Date().toISOString(),cart,d}); localStorage.setItem("medlink-orders",JSON.stringify(orders)); } catch(_){}
+  try { const orders = JSON.parse(localStorage.getItem("terracore-orders")||"[]"); orders.push({orderNo,date:new Date().toISOString(),cart,d}); localStorage.setItem("terracore-orders",JSON.stringify(orders)); } catch(_){}
   $("#orderNo").textContent = orderNo;
   $("#waAgain").href = wa;
   window.open(wa,"_blank","noopener");
